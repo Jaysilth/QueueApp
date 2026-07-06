@@ -1,0 +1,10 @@
+/*
+!/queue-app-backend
+!/queue-app-frontend
+!/.gitignore
+
+queue-app-backend/target/
+queue-app-backend/*.log
+queue-app-backend/*.err
+queue-app-frontend/node_modules/
+queue-app-frontend/dist/

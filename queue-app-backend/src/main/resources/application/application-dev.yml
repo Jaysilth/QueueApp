@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:8081/queueapp
+    username: postgres
+    password: Jovaji143
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  secret: dev-secret-key-for-development-only-not-for-production
+  access-expiration: 3600000
+  refresh-expiration: 86400000
+
+logging:
+  level:
+    com.queueapp: DEBUG

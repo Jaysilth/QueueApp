@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply text-uber-black bg-uber-canvas antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  input, select, textarea, button {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-uber-black text-white px-6 py-3 rounded-pill font-semibold text-sm
+           hover:bg-uber-dark transition-colors duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-uber-black px-6 py-3 rounded-pill font-semibold text-sm border border-uber-black
+           hover:bg-uber-canvas transition-colors duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-uber-gray px-3 py-2 rounded-pill font-medium text-sm
+           hover:bg-uber-canvas transition-colors duration-200;
+  }
+
+  .input-uber {
+    @apply w-full bg-uber-canvas border-0 rounded-pill px-4 py-3 text-sm
+           placeholder:text-uber-gray-light
+           focus:outline-none focus:ring-2 focus:ring-uber-black;
+  }
+
+  .select-uber {
+    @apply w-full bg-uber-canvas border-0 rounded-pill px-4 py-3 text-sm appearance-none
+           focus:outline-none focus:ring-2 focus:ring-uber-black;
+  }
+
+  .card-uber {
+    @apply bg-white rounded-xl shadow-level1;
+  }
+
+  .promo-band-black {
+    @apply bg-uber-black text-white;
+  }
+
+  .promo-band-white {
+    @apply bg-white text-uber-black;
+  }
+
+  .badge-uber {
+    @apply inline-flex items-center px-4 py-1.5 rounded-pill text-xs font-semibold;
+  }
+
+  .tab-uber {
+    @apply px-6 py-3 text-sm font-medium rounded-pill transition-colors duration-200;
+  }
+
+  .tab-uber-active {
+    @apply bg-uber-black text-white;
+  }
+
+  .tab-uber-inactive {
+    @apply text-uber-gray hover:text-uber-black hover:bg-uber-canvas;
+  }
+}
