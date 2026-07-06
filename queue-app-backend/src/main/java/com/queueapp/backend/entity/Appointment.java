@@ -33,10 +33,10 @@ public class Appointment {
     @Column(name = "customer_name", nullable = false)
     private String customerName;
 
-    @Column(name = "phone_number")
+    @Column(name = "phone_number", nullable = false)
     private String phoneNumber;
 
-    @Column(name = "email")
+    @Column(name = "email", nullable = false)
     private String email;
 
     @Column(name = "status", nullable = false)
@@ -56,6 +56,9 @@ public class Appointment {
 
     @Column(name = "estimated_wait_time")
     private String estimatedWaitTime;
+
+    @Column(name = "reminder_sent", nullable = false)
+    private Boolean reminderSent = false;
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();

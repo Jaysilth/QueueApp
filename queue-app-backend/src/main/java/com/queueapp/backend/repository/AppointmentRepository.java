@@ -42,4 +42,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
 
     @Query("SELECT COUNT(a) FROM Appointment a WHERE a.appointmentSlot.service.id = :serviceId AND a.appointmentDate = :date")
     long countByServiceIdAndDate(@Param("serviceId") Long serviceId, @Param("date") LocalDate date);
+
+    @Query("SELECT a FROM Appointment a JOIN FETCH a.appointmentSlot s JOIN FETCH s.service WHERE a.status = 'WAITING' AND a.reminderSent = false AND a.appointmentDate BETWEEN :from AND :to ORDER BY a.appointmentDate, a.appointmentTime")
+    List<Appointment> findPendingReminders(@Param("from") LocalDate from, @Param("to") LocalDate to);
 }

@@ -6,12 +6,15 @@ import com.queueapp.backend.entity.AppointmentSlot;
 import com.queueapp.backend.entity.ServiceEntity;
 import com.queueapp.backend.repository.AppointmentRepository;
 import com.queueapp.backend.repository.AppointmentSlotRepository;
+import com.queueapp.backend.repository.OperatingHoursRepository;
 import com.queueapp.backend.repository.ServiceRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.mail.javamail.JavaMailSender;
 
 import java.time.LocalDate;
 import java.util.Collections;
@@ -34,15 +37,23 @@ class AppointmentServiceTest {
     private ServiceRepository serviceRepository;
 
     @Mock
+    private OperatingHoursRepository operatingHoursRepository;
+
+    @Mock
     private QueueNotificationService queueNotificationService;
+
+    @Mock
+    private ObjectProvider<JavaMailSender> mailSenderProvider;
 
     private AppointmentService appointmentService;
 
     @BeforeEach
     void setUp() {
+        when(mailSenderProvider.getIfAvailable()).thenReturn(null);
         appointmentService = new AppointmentService(
                 appointmentRepository, appointmentSlotRepository,
-                serviceRepository, queueNotificationService);
+                serviceRepository, operatingHoursRepository,
+                queueNotificationService, mailSenderProvider);
     }
 
     @Test

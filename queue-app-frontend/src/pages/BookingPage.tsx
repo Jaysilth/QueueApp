@@ -38,8 +38,8 @@ export default function BookingPage() {
         appointmentDate: form.appointmentDate,
         appointmentTime: form.appointmentTime,
         customerName: form.customerName,
-        phoneNumber: form.phoneNumber || undefined,
-        email: form.email || undefined,
+        phoneNumber: form.phoneNumber,
+        email: form.email,
       });
       setResult(appointment);
       navigate(`/queue/${encodeURIComponent(appointment.queueNumber)}`);
@@ -149,11 +149,12 @@ export default function BookingPage() {
 
         <div>
           <label htmlFor="phoneNumber" className="block text-sm font-medium text-uber-black mb-1.5">
-            Phone (optional)
+            Phone Number
           </label>
           <input
             id="phoneNumber"
             type="tel"
+            required
             value={form.phoneNumber}
             onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
             className="input-uber"
@@ -162,11 +163,12 @@ export default function BookingPage() {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-uber-black mb-1.5">
-            Email (optional)
+            Email Address
           </label>
           <input
             id="email"
             type="email"
+            required
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className="input-uber"

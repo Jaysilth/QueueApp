@@ -27,8 +27,10 @@ public class AppointmentRequest {
     @Size(max = 100, message = "Customer name must not exceed 100 characters")
     private String customerName;
 
+    @NotBlank(message = "Phone number is required")
     @Size(max = 20, message = "Phone number must not exceed 20 characters")
     private String phoneNumber;
 
+    @NotBlank(message = "Email is required")
     private String email;
 }
